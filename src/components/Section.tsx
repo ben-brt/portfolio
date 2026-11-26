@@ -52,8 +52,12 @@ export default function Section({ id, label, children }: Props) {
 const visuallyHidden = {
   display: { xs: 'none', lg: 'block' },
   position: 'absolute',
-  width: 1,
-  height: 1,
+  // Valeurs en px explicites : dans `sx`, un nombre entre 0 et 1 est interprété comme un pourcentage.
+  width: '1px',
+  height: '1px',
+  margin: '-1px',
+  padding: 0,
+  border: 0,
   overflow: 'hidden',
   clip: 'rect(0 0 0 0)',
   whiteSpace: 'nowrap',
