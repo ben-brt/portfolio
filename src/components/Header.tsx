@@ -2,6 +2,7 @@ import { Box, Link, Tooltip, Typography } from '@mui/material';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import MailOutlineIcon from '@mui/icons-material/EmailOutlined';
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import { profile } from '../data/profile';
 import { colors, reveal } from '../theme';
 
@@ -58,13 +59,29 @@ export default function Header({ active }: { active: string }) {
           }}
         >
           {profile.title}
-          <Box component="span" sx={{ color: colors.accent, whiteSpace: 'nowrap' }}>
-            {' · '}
-            {profile.role}
-          </Box>
         </Typography>
-        <Typography sx={{ ...reveal(2), mt: '16px', maxWidth: '320px', lineHeight: 1.5 }}>{profile.tagline}</Typography>
-        <Box sx={{ ...reveal(3), mt: '16px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', lineHeight: '20px' }}>
+        <Box
+          sx={{
+            ...reveal(2),
+            mt: '12px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            px: '12px',
+            py: '4px',
+            borderRadius: '9999px',
+            fontSize: '13px',
+            lineHeight: '20px',
+            fontWeight: 500,
+            color: colors.accent,
+            backgroundColor: colors.accentBg,
+          }}
+        >
+          <AutoAwesomeOutlinedIcon sx={{ fontSize: '15px' }} />
+          {profile.role}
+        </Box>
+        <Typography sx={{ ...reveal(3), mt: '16px', maxWidth: '320px', lineHeight: 1.5 }}>{profile.tagline}</Typography>
+        <Box sx={{ ...reveal(4), mt: '16px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', lineHeight: '20px' }}>
           <PlaceOutlinedIcon sx={{ fontSize: '16px' }} />
           <span>{profile.location}</span>
         </Box>
@@ -74,7 +91,7 @@ export default function Header({ active }: { active: string }) {
             {sections.map(({ id, label }, i) => {
               const isActive = active === id;
               return (
-                <Box component="li" key={id} sx={reveal(4 + i)}>
+                <Box component="li" key={id} sx={reveal(5 + i)}>
                   <Link
                     href={`#${id}`}
                     aria-current={isActive ? 'true' : undefined}
@@ -117,14 +134,14 @@ export default function Header({ active }: { active: string }) {
         aria-label="Réseaux"
         sx={{ listStyle: 'none', p: 0, m: 0, ml: '4px', mt: '32px', display: 'flex', alignItems: 'center' }}
       >
-        <Box component="li" sx={{ ...reveal(4 + sections.length), mr: '20px', flexShrink: 0 }}>
+        <Box component="li" sx={{ ...reveal(5 + sections.length), mr: '20px', flexShrink: 0 }}>
           <Tooltip title="LinkedIn">
             <Link href={profile.linkedin} target="_blank" rel="noreferrer noopener" aria-label="LinkedIn" sx={iconSx}>
               <LinkedInIcon />
             </Link>
           </Tooltip>
         </Box>
-        <Box component="li" sx={{ ...reveal(5 + sections.length), mr: '20px', flexShrink: 0 }}>
+        <Box component="li" sx={{ ...reveal(6 + sections.length), mr: '20px', flexShrink: 0 }}>
           <Tooltip title={profile.email}>
             <Link href={`mailto:${profile.email}`} aria-label="E-mail" sx={iconSx}>
               <MailOutlineIcon />
