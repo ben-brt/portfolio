@@ -18,17 +18,17 @@ export default function Section({ id, label, children }: Props) {
       component="section"
       id={id}
       aria-label={label}
-      sx={{ mb: { xs: 8, md: 12, lg: 18 }, scrollMarginTop: { xs: 64, lg: 96 } }}
+      sx={{ mb: { xs: '64px', md: '96px', lg: '144px' }, scrollMarginTop: { xs: '64px', lg: '96px' } }}
     >
       <Box
         sx={{
           position: 'sticky',
           top: 0,
           zIndex: 20,
-          mx: { xs: -3, md: -6 },
-          mb: 2,
-          px: { xs: 3, md: 6 },
-          py: 2.5,
+          mx: { xs: '-24px', md: '-48px' },
+          mb: '16px',
+          px: { xs: '24px', md: '48px' },
+          py: '20px',
           backgroundColor: 'rgba(15, 23, 42, 0.75)',
           backdropFilter: 'blur(8px)',
           display: { lg: 'none' },
@@ -36,7 +36,7 @@ export default function Section({ id, label, children }: Props) {
       >
         <Typography
           component="h2"
-          sx={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: colors.textBright }}
+          sx={{ fontSize: '14px', lineHeight: '20px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: colors.textBright }}
         >
           {label}
         </Typography>

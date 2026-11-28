@@ -1,9 +1,9 @@
-import { Box, IconButton, Link, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Link, Tooltip, Typography } from '@mui/material';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import MailOutlineIcon from '@mui/icons-material/EmailOutlined';
 import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import { profile } from '../data/profile';
-import { colors } from '../theme';
+import { colors, reveal } from '../theme';
 
 export const sections = [
   { id: 'about', label: 'À propos' },
@@ -16,22 +16,30 @@ export default function Header({ active }: { active: string }) {
   return (
     <Box
       component="header"
-      sx={{
-        pt: { xs: 12, lg: 12 },
-        pb: { xs: 2, lg: 12 },
-        position: { lg: 'sticky' },
-        top: 0,
-        height: { lg: '100vh' },
-        width: { lg: '48%' },
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-      }}
+      sx={(theme) => ({
+        [theme.breakpoints.up('lg')]: {
+          position: 'sticky',
+          top: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          maxHeight: '100vh',
+          width: '48%',
+          py: '96px',
+        },
+      })}
     >
-      <Box>
+      <div>
         <Typography
           component="h1"
-          sx={{ fontSize: { xs: 40, sm: 48 }, fontWeight: 700, letterSpacing: '-0.025em', color: colors.textBright, lineHeight: 1.1 }}
+          sx={{
+            ...reveal(0),
+            fontSize: { xs: '36px', sm: '48px' },
+            lineHeight: 1,
+            fontWeight: 700,
+            letterSpacing: '-0.025em',
+            color: colors.textBright,
+          }}
         >
           <Link href="#" color="inherit">
             {profile.name}
@@ -39,80 +47,99 @@ export default function Header({ active }: { active: string }) {
         </Typography>
         <Typography
           component="h2"
-          sx={{ mt: 1.5, fontSize: { xs: 18, sm: 20 }, fontWeight: 500, letterSpacing: '-0.01em', color: colors.textBright }}
+          sx={{
+            ...reveal(1),
+            mt: '12px',
+            fontSize: { xs: '18px', sm: '20px' },
+            lineHeight: { xs: '28px', sm: '28px' },
+            fontWeight: 500,
+            letterSpacing: '-0.025em',
+            color: colors.textBright,
+          }}
         >
           {profile.title}
-          <Box component="span" sx={{ color: colors.accent }}>
+          <Box component="span" sx={{ color: colors.accent, whiteSpace: 'nowrap' }}>
             {' · '}
             {profile.role}
           </Box>
         </Typography>
-        <Typography sx={{ mt: 2, maxWidth: 340 }}>{profile.tagline}</Typography>
-        <Stack direction="row" spacing={0.75} sx={{ mt: 2, fontSize: 14, alignItems: 'center' }}>
-          <PlaceOutlinedIcon sx={{ fontSize: 16 }} />
+        <Typography sx={{ ...reveal(2), mt: '16px', maxWidth: '320px', lineHeight: 1.5 }}>{profile.tagline}</Typography>
+        <Box sx={{ ...reveal(3), mt: '16px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', lineHeight: '20px' }}>
+          <PlaceOutlinedIcon sx={{ fontSize: '16px' }} />
           <span>{profile.location}</span>
-        </Stack>
+        </Box>
 
-        <Box component="nav" aria-label="Navigation" sx={{ display: { xs: 'none', lg: 'block' }, mt: 8 }}>
-          <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, width: 'max-content' }}>
-            {sections.map(({ id, label }) => {
+        <Box component="nav" aria-label="Navigation" sx={{ display: { xs: 'none', lg: 'block' } }}>
+          <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, mt: '64px', width: 'max-content' }}>
+            {sections.map(({ id, label }, i) => {
               const isActive = active === id;
               return (
-                <li key={id}>
+                <Box component="li" key={id} sx={reveal(4 + i)}>
                   <Link
                     href={`#${id}`}
                     aria-current={isActive ? 'true' : undefined}
                     sx={{
                       display: 'flex',
                       alignItems: 'center',
-                      py: 1.5,
+                      py: '12px',
                       '& .bar': {
-                        mr: 2,
+                        mr: '16px',
                         height: '1px',
-                        width: isActive ? 64 : 32,
+                        width: isActive ? '64px' : '32px',
                         backgroundColor: isActive ? colors.textBright : '#475569',
-                        transition: 'all 0.2s',
+                        transition: 'all 0.15s',
                       },
                       '& .label': {
-                        fontSize: 12,
+                        fontSize: '12px',
+                        lineHeight: '16px',
                         fontWeight: 700,
                         letterSpacing: '0.1em',
                         textTransform: 'uppercase',
                         color: isActive ? colors.textBright : '#64748b',
-                        transition: 'color 0.2s',
+                        transition: 'color 0.15s',
                       },
-                      '&:hover .bar, &:focus-visible .bar': { width: 64, backgroundColor: colors.textBright },
+                      '&:hover .bar, &:focus-visible .bar': { width: '64px', backgroundColor: colors.textBright },
                       '&:hover .label, &:focus-visible .label': { color: colors.textBright },
                     }}
                   >
                     <span className="bar" />
                     <span className="label">{label}</span>
                   </Link>
-                </li>
+                </Box>
               );
             })}
           </Box>
         </Box>
-      </Box>
+      </div>
 
-      <Stack direction="row" spacing={1} sx={{ mt: 4, ml: -1, p: 0, mb: 0 }} component="ul" aria-label="Réseaux">
-        <Box component="li" sx={{ listStyle: 'none' }}>
+      <Box
+        component="ul"
+        aria-label="Réseaux"
+        sx={{ listStyle: 'none', p: 0, m: 0, ml: '4px', mt: '32px', display: 'flex', alignItems: 'center' }}
+      >
+        <Box component="li" sx={{ ...reveal(4 + sections.length), mr: '20px', flexShrink: 0 }}>
           <Tooltip title="LinkedIn">
-            <IconButton href={profile.linkedin} target="_blank" rel="noreferrer noopener" aria-label="LinkedIn" sx={iconSx}>
+            <Link href={profile.linkedin} target="_blank" rel="noreferrer noopener" aria-label="LinkedIn" sx={iconSx}>
               <LinkedInIcon />
-            </IconButton>
+            </Link>
           </Tooltip>
         </Box>
-        <Box component="li" sx={{ listStyle: 'none' }}>
+        <Box component="li" sx={{ ...reveal(5 + sections.length), mr: '20px', flexShrink: 0 }}>
           <Tooltip title={profile.email}>
-            <IconButton href={`mailto:${profile.email}`} aria-label="E-mail" sx={iconSx}>
+            <Link href={`mailto:${profile.email}`} aria-label="E-mail" sx={iconSx}>
               <MailOutlineIcon />
-            </IconButton>
+            </Link>
           </Tooltip>
         </Box>
-      </Stack>
+      </Box>
     </Box>
   );
 }
 
-const iconSx = { color: colors.text, '&:hover': { color: colors.textBright, backgroundColor: 'transparent' } };
+const iconSx = {
+  display: 'block',
+  color: colors.text,
+  transition: 'color 0.15s',
+  '& svg': { display: 'block', width: '24px', height: '24px' },
+  '&:hover, &:focus-visible': { color: colors.accent },
+};

@@ -1,25 +1,23 @@
 import { Box, Typography } from '@mui/material';
 import { education } from '../data/profile';
-import { colors } from '../theme';
+import { colors, metaLabel, reveal, rowGrid } from '../theme';
 
 export default function Education() {
   return (
     <Box component="ol" sx={{ listStyle: 'none', p: 0, m: 0 }}>
       {education.map((e) => (
-        <Box
-          component="li"
-          key={e.school}
-          sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '2fr 6fr' }, gap: { xs: 0.5, sm: 4 }, mb: 4 }}
-        >
-          <Typography sx={{ mt: 0.5, fontSize: 12, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#64748b' }}>
+        <Box component="li" key={e.school} sx={{ ...rowGrid, ...reveal(12), mb: '48px' }}>
+          <Typography component="header" className="row-meta" sx={metaLabel}>
             {e.period}
           </Typography>
-          <Box>
-            <Typography component="h3" sx={{ fontWeight: 500, color: colors.textBright }}>
+          <div className="row-body">
+            <Typography component="h3" sx={{ fontWeight: 500, lineHeight: 1.375, color: colors.textBright }}>
               {e.school}
             </Typography>
-            <Typography variant="body2">{e.degree}</Typography>
-          </Box>
+            <Typography variant="body2" sx={{ mt: '8px' }}>
+              {e.degree}
+            </Typography>
+          </div>
         </Box>
       ))}
     </Box>

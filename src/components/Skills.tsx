@@ -1,36 +1,38 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOutlined';
 import { certifications, skills } from '../data/profile';
-import { colors } from '../theme';
+import { colors, metaLabel, reveal, rowGrid } from '../theme';
 import Chips from './Chips';
 
 export default function Skills() {
   return (
-    <Stack spacing={4}>
-      {skills.map((group) => (
-        <Box key={group.label} sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '2fr 6fr' }, gap: { xs: 0, sm: 4 } }}>
-          <Typography sx={{ mt: 2.5, fontSize: 12, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#64748b' }}>
-            {group.label}
-          </Typography>
-          <Chips items={group.items} label={group.label} />
-        </Box>
-      ))}
+    <div>
+      <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+        {skills.map((group) => (
+          <Box component="li" key={group.label} sx={{ ...rowGrid, ...reveal(12), mb: '24px' }}>
+            <Typography className="row-meta" sx={{ ...metaLabel, mt: { sm: '18px' } }}>
+              {group.label}
+            </Typography>
+            <Box className="row-body" sx={{ '& > ul': { mt: 0 } }}>
+              <Chips items={group.items} label={group.label} />
+            </Box>
+          </Box>
+        ))}
+      </Box>
 
-      <Box sx={{ pt: 2 }}>
-        <Typography component="h3" sx={{ fontWeight: 500, color: colors.textBright, mb: 2 }}>
+      <Box sx={{ mt: '48px' }}>
+        <Typography component="h3" sx={{ fontWeight: 500, lineHeight: 1.375, color: colors.textBright, mb: '16px' }}>
           Certifications
         </Typography>
-        <Stack component="ul" spacing={1.5} sx={{ p: 0, m: 0, listStyle: 'none' }}>
+        <Box component="ul" sx={{ p: 0, m: 0, listStyle: 'none' }}>
           {certifications.map((c) => (
-            <Box component="li" key={c} sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
-              <WorkspacePremiumOutlinedIcon sx={{ color: colors.accent, fontSize: 20, mt: 0.25 }} />
-              <Typography variant="body2" sx={{ fontSize: 15 }}>
-                {c}
-              </Typography>
+            <Box component="li" key={c} sx={{ ...reveal(12), display: 'flex', gap: '12px', alignItems: 'flex-start', mb: '12px' }}>
+              <WorkspacePremiumOutlinedIcon sx={{ color: colors.accent, fontSize: '20px', mt: '1px' }} />
+              <Typography variant="body2">{c}</Typography>
             </Box>
           ))}
-        </Stack>
+        </Box>
       </Box>
-    </Stack>
+    </div>
   );
 }
