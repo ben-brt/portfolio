@@ -45,7 +45,7 @@ export const about: string[] = [
 
 export const experiences: Experience[] = [
   {
-    period: '2024 - Présent',
+    period: '2024 - Aujourd’hui',
     title: 'Ingénieur Java Full-Stack · Référent IA',
     company: 'Docaposte',
     description:
@@ -90,14 +90,14 @@ export const experiences: Experience[] = [
     context: 'Mission Banque de France',
     description:
       'Maintenance d\'une application web dédiée à la tenue des comptes des agents de la Banque de France.',
-    tech: ['Java 7', 'Spring', 'Hibernate', 'PrimeFaces', 'JSF', 'JavaScript', 'Oracle SQL Developer'],
+    tech: ['Java 7', 'Spring', 'Hibernate', 'PrimeFaces', 'JSF', 'JavaScript', 'Oracle Database'],
   },
 ];
 
 export const skills: { label: string; items: string[] }[] = [
   { label: 'Back-end', items: ['Java', 'Spring', 'Hibernate', 'API REST'] },
   { label: 'Front-end', items: ['React', 'Angular', 'TypeScript', 'Material UI', 'Bootstrap'] },
-  { label: 'Données', items: ['MySQL', 'PostgreSQL', 'Oracle SQL', 'Elasticsearch'] },
+  { label: 'Données', items: ['MySQL', 'PostgreSQL', 'Oracle Database', 'Elasticsearch'] },
   { label: 'DevOps & outillage', items: ['Git', 'GitLab', 'Docker', 'Jenkins', 'Maven', 'Jira', 'Confluence'] },
   {
     label: 'Ingénierie logicielle assistée par IA',
