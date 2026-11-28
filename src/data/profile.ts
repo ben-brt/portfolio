@@ -79,10 +79,14 @@ export const skills: { label: string; items: string[] }[] = [
   { label: 'Back-end', items: ['Java', 'Spring', 'Hibernate', 'API REST'] },
   { label: 'Front-end', items: ['React', 'Angular', 'TypeScript', 'Material UI', 'Bootstrap'] },
   { label: 'Données', items: ['MySQL', 'PostgreSQL', 'Oracle SQL Developer', 'Elasticsearch'] },
-  { label: 'IA & outillage', items: ['GitHub Copilot', 'Agents IA', 'Skills', 'GitLab', 'Docker', 'Jenkins', 'SonarQube', 'Jira', 'Confluence'] },
+  { label: 'DevOps & outillage', items: ['GitLab', 'Docker', 'Jenkins', 'Jira', 'Confluence'] },
   {
-    label: 'Méthodes & pratiques',
-    items: ['Agile Scrum', 'Conception technique', 'Revue de code', 'Tests', 'Développement assisté par IA', 'Documentation technique'],
+    label: 'Ingénierie logicielle assistée par IA',
+    items: ['GitHub Copilot', 'Agents IA', 'Skills', 'Prompts & instructions', 'Workflows agentiques'],
+  },
+  {
+    label: 'Qualité & architecture',
+    items: ['Conception technique', 'Revue de code', 'Tests', 'SonarQube', 'Documentation technique'],
   },
 ];
 
