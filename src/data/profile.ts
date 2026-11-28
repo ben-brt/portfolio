@@ -26,11 +26,9 @@ export const profile = {
 };
 
 export const about: string[] = [
-  "Ingénieur en études et développement avec plus de **9 ans d'expérience**, je conçois et développe des applications web robustes et évolutives dans des environnements exigeants, notamment à la **Banque de France** et chez **Docaposte**.",
-  "Spécialisé dans l'écosystème **Java/Spring** et les technologies **React** et **Angular**, j'interviens sur l'ensemble du cycle de développement logiciel : conception technique, développement, tests, revues de code et migrations techniques.",
-  "En complément de mes missions de développement, j'occupe le rôle de **Référent IA** au sein de mon équipe. J'accompagne l'intégration de **GitHub Copilot** dans nos pratiques et conçois des agents IA, prompts, instructions et skills adaptés au contexte de nos applications.",
-  "Mon approche vise à structurer les usages de l'IA générative et agentique pour améliorer l'efficacité du développement, tout en préservant la qualité logicielle, la sécurité et la maîtrise humaine du code produit.",
-  "Je m'intéresse particulièrement à l'ingénierie logicielle assistée par l'IA et à l'évolution des pratiques de développement.",
+  "Ingénieur en développement Java Full-Stack, je conçois des applications web robustes et évolutives dans des environnements exigeants, notamment à la Banque de France et chez Docaposte.",
+  "Spécialisé en **Java, Spring, React et Angular**, j'interviens sur l'ensemble du cycle de développement logiciel, de la conception technique à la livraison, avec une attention particulière portée à la qualité et à la maintenabilité du code.",
+  "En parallèle, j'occupe le rôle de **Référent IA** au sein de mon équipe. J'accompagne l'intégration de l'IA générative et agentique dans nos pratiques de développement, en privilégiant des usages structurés, responsables et centrés sur la maîtrise humaine du code.",
 ];
 
 export const experiences: Experience[] = [
