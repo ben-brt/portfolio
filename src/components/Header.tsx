@@ -10,7 +10,7 @@ export const sections = [
   { id: 'about', label: 'À propos' },
   { id: 'experience', label: 'Expérience' },
   { id: 'skills', label: 'Compétences' },
-  { id: 'education', label: 'Formation' },
+  { id: 'education', label: 'Formation et certifications' },
 ];
 
 export default function Header({ active }: { active: string }) {

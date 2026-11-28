@@ -20,21 +20,27 @@ export interface Education {
   degree: string;
 }
 
+export interface Certification {
+  name: string;
+  issuer?: string;
+  url?: string;
+}
+
 export const profile = {
   name: 'Benjamin Berthet',
-  title: 'Ingénieur Développement Java Full-Stack',
+  title: 'Ingénieur en développement Java Full-Stack',
   role: 'Référent IA',
   tagline:
-    "Je conçois des applications web et j'aide les équipes à intégrer l'IA dans leur façon de développer.",
+    "Je conçois des applications web robustes et accompagne les équipes dans l'intégration de l'IA au développement logiciel.",
   location: 'Paris, France',
   email: 'benjaminberthet44@gmail.com',
   linkedin: 'https://www.linkedin.com/in/benjamin-berthet-323888136',
 };
 
 export const about: string[] = [
-  "Ingénieur en développement Java Full-Stack, je conçois des applications web robustes et évolutives dans des environnements exigeants, notamment à la Banque de France et chez Docaposte.",
-  "Spécialisé en **Java, Spring, React et Angular**, j'interviens sur l'ensemble du cycle de développement logiciel, de la conception technique à la livraison, avec une attention particulière portée à la qualité et à la maintenabilité du code.",
-  "En parallèle, j'occupe le rôle de **Référent IA** au sein de mon équipe. J'accompagne l'intégration de l'IA générative et agentique dans nos pratiques de développement, en privilégiant des usages structurés, responsables et centrés sur la maîtrise humaine du code.",
+  "Ingénieur en développement full-stack depuis 2018, j'ai évolué dans des environnements exigeants, notamment à la Banque de France et chez Docaposte.",
+  "Spécialisé en **Java, Spring, React et Angular**, j'interviens sur l'ensemble du cycle de développement logiciel, de la conception technique à la livraison, avec une attention particulière portée à la qualité, à la sécurité et à la maintenabilité du code.",
+  "En tant que **référent IA**, j'accompagne également mon équipe dans l'intégration de l'IA générative et agentique aux pratiques de développement, en privilégiant des usages responsables et la maîtrise humaine du code.",
 ];
 
 export const experiences: Experience[] = [
@@ -43,18 +49,18 @@ export const experiences: Experience[] = [
     title: 'Ingénieur Java Full-Stack · Référent IA',
     company: 'Docaposte',
     description:
-      "Application web d'archivage électronique sur mesure, permettant la gestion sécurisée et modulable de documents numériques.",
+      "Développement d'une solution d'archivage électronique permettant la gestion sécurisée et la conservation de documents numériques.",
     tracks: [
       {
         label: 'Ingénierie logicielle',
         description:
-          "Conception technique et développement Full-Stack d'évolutions fonctionnelles, d'API REST et d'interfaces web. Prise en compte de la sécurité applicative, participation aux choix d'architecture logicielle et conduite des migrations techniques.",
+          "Conception et développement de fonctionnalités, d'API REST et d'interfaces web. Participation aux choix d'architecture, aux migrations techniques et à l'amélioration de la sécurité et de la qualité logicielle.",
         tech: ['Java 17', 'Spring', 'Hibernate', 'React 18', 'TypeScript', 'Material UI', 'MySQL', 'Elasticsearch', 'Docker', 'Jenkins'],
       },
       {
         label: 'Référent IA',
         description:
-          "Intégration de GitHub Copilot dans les pratiques de l'équipe, conception d'agents IA et de skills, et orchestration de workflows agentiques couvrant l'analyse, le développement, les tests et la revue de code, toujours avec validation humaine. Diffusion des bonnes pratiques d'un usage responsable de l'IA.",
+          "Intégration de GitHub Copilot, conception d'agents spécialisés et de skills, mise en place de workflows agentiques de l'analyse technique à la revue de code. Accompagnement de l'équipe et diffusion des bonnes pratiques, avec une validation humaine à chaque étape.",
         tech: ['GitHub Copilot', 'Agents IA', 'Skills', 'Prompts & instructions', 'Workflows agentiques'],
       },
     ],
@@ -65,7 +71,7 @@ export const experiences: Experience[] = [
     company: 'Infotel',
     context: 'Mission Banque de France',
     description:
-      "Développement d'une application web pour digitaliser des demandes jusqu'alors traitées par courrier.",
+      "Développement d'une application web visant à dématérialiser le traitement de demandes auparavant transmises par courrier.",
     tech: ['Java 8', 'Spring', 'Hibernate', 'Angular 13', 'TypeScript', 'PostgreSQL', 'WildFly', 'SonarQube', 'Jenkins'],
   },
   {
@@ -74,7 +80,7 @@ export const experiences: Experience[] = [
     company: 'Infotel',
     context: 'Mission Banque de France',
     description:
-      "Refonte complète d'une application web existante pour le Fonds de Garantie des Dépôts et de Résolution.",
+      "Participation à la refonte complète d'une application web destinée au Fonds de Garantie des Dépôts et de Résolution (FGDR).",
     tech: ['Java 8', 'Spring', 'Hibernate', 'Angular 7', 'TypeScript', 'PostgreSQL', 'WildFly', 'XL Deploy'],
   },
   {
@@ -83,7 +89,7 @@ export const experiences: Experience[] = [
     company: 'Infotel',
     context: 'Mission Banque de France',
     description:
-      'Maintenance d’une application web de tenue de compte des agents de la Banque de France.',
+      'Maintenance d\'une application web dédiée à la tenue des comptes des agents de la Banque de France.',
     tech: ['Java 7', 'Spring', 'Hibernate', 'PrimeFaces', 'JSF', 'JavaScript', 'Oracle SQL Developer'],
   },
 ];
@@ -91,24 +97,24 @@ export const experiences: Experience[] = [
 export const skills: { label: string; items: string[] }[] = [
   { label: 'Back-end', items: ['Java', 'Spring', 'Hibernate', 'API REST'] },
   { label: 'Front-end', items: ['React', 'Angular', 'TypeScript', 'Material UI', 'Bootstrap'] },
-  { label: 'Données', items: ['MySQL', 'PostgreSQL', 'Oracle SQL Developer', 'Elasticsearch'] },
-  { label: 'DevOps & outillage', items: ['GitLab', 'Docker', 'Jenkins', 'Jira', 'Confluence'] },
+  { label: 'Données', items: ['MySQL', 'PostgreSQL', 'Oracle SQL', 'Elasticsearch'] },
+  { label: 'DevOps & outillage', items: ['Git', 'GitLab', 'Docker', 'Jenkins', 'Maven', 'Jira', 'Confluence'] },
   {
     label: 'Ingénierie logicielle assistée par IA',
     items: ['GitHub Copilot', 'Agents IA', 'Skills', 'Prompts & instructions', 'Workflows agentiques'],
   },
   {
     label: 'Qualité & architecture',
-    items: ['Conception technique', 'Revue de code', 'Tests', 'SonarQube', 'Documentation technique'],
+    items: ['Conception technique', 'Revue de code', 'Tests unitaires', 'Tests d\'intégration', 'SonarQube', 'Documentation technique'],
   },
 ];
 
-export const certifications: string[] = [
-  'Professional Scrum Master I (PSM I)',
-  "Réalisation d'applications n-tiers avec Java EE et JavaScript",
+export const certifications: Certification[] = [
+  { name: 'Professional Scrum Master I (PSM\u00a0I)', issuer: 'Scrum.org', url: 'https://www.scrum.org/user/552086' },
+  { name: "Réalisation d'applications n-tiers avec Java EE et JavaScript" },
 ];
 
 export const education: Education[] = [
-  { period: '2012 - 2017', school: 'ESME Sudria', degree: "Diplôme d'ingénieur, Systèmes embarqués" },
-  { period: '2008 - 2011', school: 'Lycée Saint-Joseph du Loquidy', degree: 'Baccalauréat Scientifique' },
+  { period: '2012 – 2017', school: 'ESME Sudria', degree: "Diplôme d'ingénieur - Systèmes embarqués" },
+  { period: '2008 – 2011', school: 'Lycée Saint-Joseph du Loquidy', degree: 'Baccalauréat scientifique' },
 ];

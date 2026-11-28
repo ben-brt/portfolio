@@ -122,7 +122,7 @@ export default function App() {
             <Skills />
           </Section>
 
-          <Section id="education" label="Formation">
+          <Section id="education" label="Formation et certifications">
             <Education />
           </Section>
 
