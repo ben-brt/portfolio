@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 740" width="1000" height="740" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture du portfolio</title>
+  <desc id="desc">Organisation des fichiers React du site, puis chaîne de build et de déploiement vers GitHub Pages.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .panel { fill: #f8fafc; stroke: #e2e8f0; }
+    .card { fill: #ffffff; stroke: #cbd5e1; }
+    .card-accent { fill: #ffffff; stroke: #0d9488; stroke-width: 1.5; }
+    .group { fill: none; stroke: #cbd5e1; stroke-dasharray: 5 5; }
+    .chip { fill: #ccfbf1; }
+    .num { fill: #ccfbf1; }
+    .h1 { fill: #0f172a; font: 700 24px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: -0.02em; }
+    .sub { fill: #64748b; font: 400 13px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .label { fill: #0d9488; font: 700 12px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 0.1em; }
+    .label-path { fill: #64748b; font: 400 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .panel-title { fill: #334155; font: 600 13px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .file { fill: #0f172a; font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .step { fill: #0f172a; font: 600 14px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .text { fill: #475569; font: 400 12px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .muted { fill: #64748b; font: 400 12px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .chip-text, .num-text { fill: #0f766e; font: 600 11px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .line { fill: none; stroke: #94a3b8; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #0d9488; stroke-width: 1.75; }
+    .head { fill: #0d9488; }
+
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0f172a; }
+      .panel { fill: #131d33; stroke: #1e293b; }
+      .card { fill: #1e293b; stroke: #334155; }
+      .card-accent { fill: #1e293b; stroke: #5eead4; }
+      .group { stroke: #334155; }
+      .chip, .num { fill: rgba(45, 212, 191, 0.12); }
+      .h1, .file, .step { fill: #e2e8f0; }
+      .panel-title { fill: #cbd5e1; }
+      .text { fill: #94a3b8; }
+      .sub, .muted, .label-path { fill: #64748b; }
+      .label, .chip-text, .num-text { fill: #5eead4; }
+      .line { stroke: #475569; }
+      .arrow { stroke: #5eead4; }
+      .head { fill: #5eead4; }
+    }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="head" d="M0 0 L10 5 L0 10 z" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1000" height="740" rx="16" />
+
+  <text class="h1" x="40" y="52">Architecture du portfolio</text>
+  <text class="sub" x="40" y="76">React · TypeScript · Vite · Material UI · GitHub Pages</text>
+
+  <text class="label" x="40" y="112">① APPLICATION</text>
+  <text class="label-path" x="160" y="112">src/</text>
+
+  <rect class="panel" x="40" y="125" width="230" height="400" rx="14" />
+  <text class="panel-title" x="56" y="153">Contenu &amp; style</text>
+
+  <rect class="card" x="56" y="168" width="198" height="152" rx="10" />
+  <text class="file" x="72" y="194">data/profile.ts</text>
+  <text class="text" x="72" y="220">Textes de présentation</text>
+  <text class="text" x="72" y="240">Expériences · compétences</text>
+  <text class="text" x="72" y="260">Formation · certifications</text>
+  <rect class="chip" x="72" y="280" width="128" height="24" rx="12" />
+  <text class="chip-text" x="136" y="296" text-anchor="middle">Source du contenu</text>
+
+  <rect class="card" x="56" y="340" width="198" height="166" rx="10" />
+  <text class="file" x="72" y="366">theme.ts</text>
+  <text class="text" x="72" y="392">Thème MUI sombre</text>
+  <text class="text" x="72" y="412">Breakpoints · grilles</text>
+  <text class="text" x="72" y="432">Animation d'entrée reveal</text>
+  <text class="text" x="72" y="452">Couleurs et typographie</text>
+  <rect class="chip" x="72" y="466" width="110" height="24" rx="12" />
+  <text class="chip-text" x="127" y="482" text-anchor="middle">Design system</text>
+
+  <path class="arrow" d="M274 325 H304" marker-end="url(#arrowhead)" />
+
+  <rect class="panel" x="310" y="125" width="650" height="400" rx="14" />
+  <text class="panel-title" x="330" y="153">Composants React</text>
+
+  <rect class="card" x="330" y="168" width="192" height="64" rx="10" />
+  <text class="file" x="346" y="194">main.tsx</text>
+  <text class="text" x="346" y="216">ThemeProvider · CssBaseline</text>
+
+  <path class="arrow" d="M524 200 H546" marker-end="url(#arrowhead)" />
+
+  <rect class="card-accent" x="550" y="168" width="390" height="64" rx="10" />
+  <text class="file" x="566" y="194">App.tsx</text>
+  <text class="text" x="566" y="216">Mise en page 2 colonnes · useActiveSection</text>
+
+  <path class="line" d="M745 232 V250 M420 250 H840 M420 250 V268 M625 250 V268 M840 250 V268" />
+
+  <rect class="card" x="330" y="268" width="180" height="64" rx="10" />
+  <text class="file" x="346" y="294">Spotlight.tsx</text>
+  <text class="text" x="346" y="316">Halo qui suit la souris</text>
+
+  <rect class="card" x="525" y="268" width="200" height="64" rx="10" />
+  <text class="file" x="541" y="294">Header.tsx</text>
+  <text class="text" x="541" y="316">Nom · menu · réseaux</text>
+
+  <rect class="card" x="740" y="268" width="200" height="64" rx="10" />
+  <text class="file" x="756" y="294">Section.tsx</text>
+  <text class="text" x="756" y="316">4 sections · titre collant</text>
+
+  <path class="line" d="M840 332 V348 M420 348 H840 M420 348 V364 M625 348 V364 M840 348 V364" />
+
+  <rect class="card" x="330" y="364" width="180" height="64" rx="10" />
+  <text class="file" x="346" y="390">ExperienceList.tsx</text>
+  <text class="text" x="346" y="412">Postes · survol</text>
+
+  <rect class="card" x="525" y="364" width="200" height="64" rx="10" />
+  <text class="file" x="541" y="390">Skills.tsx</text>
+  <text class="text" x="541" y="412">Compétences · certifications</text>
+
+  <rect class="card" x="740" y="364" width="200" height="64" rx="10" />
+  <text class="file" x="756" y="390">Education.tsx</text>
+  <text class="text" x="756" y="412">Diplômes</text>
+
+  <rect class="group" x="330" y="446" width="610" height="60" rx="10" />
+  <text class="muted" x="346" y="481">Composants partagés</text>
+  <rect class="card" x="510" y="456" width="205" height="40" rx="8" />
+  <text class="file" x="526" y="481">Chips.tsx</text>
+  <text class="text" x="612" y="481">pastilles</text>
+  <rect class="card" x="728" y="456" width="200" height="40" rx="8" />
+  <text class="file" x="744" y="481">RichText.tsx</text>
+  <text class="text" x="848" y="481">texte en gras</text>
+
+  <text class="label" x="40" y="568">② BUILD &amp; DÉPLOIEMENT</text>
+  <text class="label-path" x="232" y="568">.github/workflows/deploy.yml</text>
+
+  <rect class="card" x="40" y="586" width="150" height="96" rx="10" />
+  <circle class="num" cx="62" cy="610" r="11" />
+  <text class="num-text" x="62" y="614" text-anchor="middle">1</text>
+  <text class="step" x="80" y="615">git push</text>
+  <text class="text" x="56" y="642">Branche main</text>
+  <text class="muted" x="56" y="662">Déclenche le workflow</text>
+
+  <path class="arrow" d="M192 634 H211" marker-end="url(#arrowhead)" />
+
+  <rect class="card" x="215" y="586" width="235" height="96" rx="10" />
+  <circle class="num" cx="237" cy="610" r="11" />
+  <text class="num-text" x="237" y="614" text-anchor="middle">2</text>
+  <text class="step" x="255" y="615">Job build</text>
+  <text class="text" x="231" y="642">npm ci → tsc → vite build</text>
+  <text class="muted" x="231" y="662">GitHub Actions · Node 22</text>
+
+  <path class="arrow" d="M452 634 H471" marker-end="url(#arrowhead)" />
+
+  <rect class="card" x="475" y="586" width="145" height="96" rx="10" />
+  <circle class="num" cx="497" cy="610" r="11" />
+  <text class="num-text" x="497" y="614" text-anchor="middle">3</text>
+  <text class="file" x="515" y="615">dist/</text>
+  <text class="text" x="491" y="642">HTML · JS · CSS</text>
+  <text class="muted" x="491" y="662">Polices · favicon</text>
+
+  <path class="arrow" d="M622 634 H641" marker-end="url(#arrowhead)" />
+
+  <rect class="card" x="645" y="586" width="140" height="96" rx="10" />
+  <circle class="num" cx="667" cy="610" r="11" />
+  <text class="num-text" x="667" y="614" text-anchor="middle">4</text>
+  <text class="step" x="685" y="615">Job deploy</text>
+  <text class="text" x="661" y="642">deploy-pages</text>
+  <text class="muted" x="661" y="662">Mise en ligne</text>
+
+  <path class="arrow" d="M787 634 H806" marker-end="url(#arrowhead)" />
+
+  <rect class="card-accent" x="810" y="586" width="150" height="96" rx="10" />
+  <circle class="num" cx="832" cy="610" r="11" />
+  <text class="num-text" x="832" y="614" text-anchor="middle">5</text>
+  <text class="step" x="850" y="615">GitHub Pages</text>
+  <text class="text" x="826" y="642">ben-brt.github.io</text>
+  <text class="muted" x="826" y="662">/portfolio/</text>
+
+  <text class="muted" x="40" y="716">Chaque push sur main reconstruit et redéploie le site automatiquement, en 1 à 2 minutes.</text>
+</svg>
