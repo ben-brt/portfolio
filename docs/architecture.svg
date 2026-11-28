@@ -2,43 +2,25 @@
   <title id="title">Architecture du portfolio</title>
   <desc id="desc">Organisation des fichiers React du site, puis chaîne de build et de déploiement vers GitHub Pages.</desc>
   <style>
-    .bg { fill: #ffffff; }
-    .panel { fill: #f8fafc; stroke: #e2e8f0; }
-    .card { fill: #ffffff; stroke: #cbd5e1; }
-    .card-accent { fill: #ffffff; stroke: #0d9488; stroke-width: 1.5; }
-    .group { fill: none; stroke: #cbd5e1; stroke-dasharray: 5 5; }
-    .chip { fill: #ccfbf1; }
-    .num { fill: #ccfbf1; }
-    .h1 { fill: #0f172a; font: 700 24px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: -0.02em; }
+    .bg { fill: #0f172a; }
+    .panel { fill: #131d33; stroke: #1e293b; }
+    .card { fill: #1e293b; stroke: #334155; }
+    .card-accent { fill: #1e293b; stroke: #5eead4; stroke-width: 1.5; }
+    .group { fill: none; stroke: #334155; stroke-dasharray: 5 5; }
+    .chip, .num { fill: rgba(45, 212, 191, 0.12); }
+    .h1 { fill: #e2e8f0; font: 700 24px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: -0.02em; }
     .sub { fill: #64748b; font: 400 13px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .label { fill: #0d9488; font: 700 12px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 0.1em; }
+    .label { fill: #5eead4; font: 700 12px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 0.1em; }
     .label-path { fill: #64748b; font: 400 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .panel-title { fill: #334155; font: 600 13px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .file { fill: #0f172a; font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .step { fill: #0f172a; font: 600 14px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .text { fill: #475569; font: 400 12px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .panel-title { fill: #cbd5e1; font: 600 13px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .file { fill: #e2e8f0; font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .step { fill: #e2e8f0; font: 600 14px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .text { fill: #94a3b8; font: 400 12px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
     .muted { fill: #64748b; font: 400 12px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .chip-text, .num-text { fill: #0f766e; font: 600 11px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .line { fill: none; stroke: #94a3b8; stroke-width: 1.5; }
-    .arrow { fill: none; stroke: #0d9488; stroke-width: 1.75; }
-    .head { fill: #0d9488; }
-
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #0f172a; }
-      .panel { fill: #131d33; stroke: #1e293b; }
-      .card { fill: #1e293b; stroke: #334155; }
-      .card-accent { fill: #1e293b; stroke: #5eead4; }
-      .group { stroke: #334155; }
-      .chip, .num { fill: rgba(45, 212, 191, 0.12); }
-      .h1, .file, .step { fill: #e2e8f0; }
-      .panel-title { fill: #cbd5e1; }
-      .text { fill: #94a3b8; }
-      .sub, .muted, .label-path { fill: #64748b; }
-      .label, .chip-text, .num-text { fill: #5eead4; }
-      .line { stroke: #475569; }
-      .arrow { stroke: #5eead4; }
-      .head { fill: #5eead4; }
-    }
+    .chip-text, .num-text { fill: #5eead4; font: 600 11px Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .line { fill: none; stroke: #475569; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #5eead4; stroke-width: 1.75; }
+    .head { fill: #5eead4; }
   </style>
 
   <defs>
