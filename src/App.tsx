@@ -10,12 +10,6 @@ import ExperienceList from './components/ExperienceList';
 import Skills from './components/Skills';
 import Education from './components/Education';
 
-/**
- * Suit la section visible pour surligner l'entrée de navigation correspondante.
- * La section active est la dernière dont le haut a dépassé 40 % de la hauteur de l'écran.
- * En bas de page, c'est toujours la dernière section : une section courte en fin de page
- * ne peut pas remonter jusqu'à ce seuil.
- */
 function useActiveSection() {
   const [active, setActive] = useState(sections[0].id);
   useEffect(() => {
@@ -51,7 +45,6 @@ function useActiveSection() {
   return active;
 }
 
-/** Lien du pied de page : gris clair, vert au survol. */
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link

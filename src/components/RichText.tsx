@@ -1,7 +1,6 @@
 import { Box } from '@mui/material';
 import { colors } from '../theme';
 
-/** Rend un texte en mettant en valeur les segments **entre doubles astérisques**. */
 export default function RichText({ text }: { text: string }) {
   return (
     <>

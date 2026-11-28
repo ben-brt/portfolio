@@ -8,10 +8,6 @@ interface Props {
   children: ReactNode;
 }
 
-/**
- * Section de contenu. Sur mobile, le titre reste collé en haut pendant le scroll ;
- * sur desktop, il est masqué (la navigation du header prend le relais).
- */
 export default function Section({ id, label, children }: Props) {
   return (
     <Box
@@ -52,7 +48,6 @@ export default function Section({ id, label, children }: Props) {
 const visuallyHidden = {
   display: { xs: 'none', lg: 'block' },
   position: 'absolute',
-  // Valeurs en px explicites : dans `sx`, un nombre entre 0 et 1 est interprété comme un pourcentage.
   width: '1px',
   height: '1px',
   margin: '-1px',

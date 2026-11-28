@@ -1,7 +1,6 @@
 import { Box } from '@mui/material';
 import { colors } from '../theme';
 
-/** Pastilles de technologies (12px, padding 4px 12px, marges 8px/6px). */
 export default function Chips({ items, label }: { items: string[]; label: string }) {
   return (
     <Box component="ul" aria-label={label} sx={{ display: 'flex', flexWrap: 'wrap', p: 0, m: 0, mt: '8px', listStyle: 'none' }}>

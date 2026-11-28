@@ -3,10 +3,6 @@ import { experiences } from '../data/profile';
 import { colors, metaLabel, reveal, rowGrid } from '../theme';
 import Chips from './Chips';
 
-/**
- * Liste des expériences. Sur desktop, survoler une carte la met en avant
- * et atténue les autres.
- */
 export default function ExperienceList() {
   return (
     <Box

@@ -45,7 +45,6 @@ export const theme = createTheme({
   },
 });
 
-/** Grille 8 colonnes des listes (date sur 2 colonnes, contenu sur 6). */
 export const rowGrid = {
   display: 'grid',
   gridTemplateColumns: { sm: 'repeat(8, minmax(0, 1fr))' },
@@ -54,12 +53,6 @@ export const rowGrid = {
   '& > .row-body': { gridColumn: { sm: 'span 6' } },
 } as const;
 
-/**
- * Animation d'entrée : l'élément apparaît en fondu, se défloute et remonte de 10px.
- * `step` décale le départ (70 ms par pas, plafonné) pour enchaîner les éléments les uns après les autres.
- * `backwards` applique l'état de départ pendant le délai, puis rend la main aux styles de l'élément
- * une fois l'animation finie (le survol qui atténue les expériences continue donc de fonctionner).
- */
 export const reveal = (step: number) =>
   ({
     animation: 'reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards',
@@ -67,7 +60,6 @@ export const reveal = (step: number) =>
     '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
   }) as const;
 
-/** Libellé de date / catégorie en petites capitales. */
 export const metaLabel = {
   mt: '4px',
   mb: '8px',
