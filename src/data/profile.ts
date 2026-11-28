@@ -4,7 +4,13 @@ export interface Experience {
   company: string;
   context?: string;
   description: string;
-  highlights?: string[];
+  tracks?: Track[];
+  tech?: string[];
+}
+
+export interface Track {
+  label: string;
+  description: string;
   tech: string[];
 }
 
@@ -34,17 +40,24 @@ export const about: string[] = [
 export const experiences: Experience[] = [
   {
     period: '2024 - Présent',
-    title: 'Ingénieur Développement Java / React · Référent IA',
+    title: 'Ingénieur Java Full-Stack · Référent IA',
     company: 'Docaposte',
     description:
-      "Développement d'une application web d'archivage électronique sur mesure, permettant la gestion sécurisée et modulable de documents numériques.",
-    highlights: [
-      "Conception technique, correction d'anomalies, développement d'évolutions fonctionnelles, d'API REST et d'interfaces web.",
-      "Intégration de GitHub Copilot dans les pratiques de développement de l'équipe : conception d'agents IA, prompts, instructions et skills.",
-      "Mise en place de workflows agentiques (analyse, développement, tests, revue de code) avec validation humaine.",
-      "Standardisation, documentation et diffusion des bonnes pratiques d'utilisation responsable de l'IA.",
+      "Application web d'archivage électronique sur mesure, permettant la gestion sécurisée et modulable de documents numériques.",
+    tracks: [
+      {
+        label: 'Ingénierie logicielle',
+        description:
+          "Conception technique et développement Full-Stack d'évolutions fonctionnelles, d'API REST et d'interfaces web. Prise en compte de la sécurité applicative, participation aux choix d'architecture logicielle et conduite des migrations techniques.",
+        tech: ['Java 17', 'Spring', 'Hibernate', 'React 18', 'TypeScript', 'Material UI', 'MySQL', 'Elasticsearch', 'Docker', 'Jenkins'],
+      },
+      {
+        label: 'Référent IA',
+        description:
+          "Intégration de GitHub Copilot dans les pratiques de l'équipe, conception d'agents IA et de skills, et orchestration de workflows agentiques couvrant l'analyse, le développement, les tests et la revue de code, toujours avec validation humaine. Diffusion des bonnes pratiques d'un usage responsable de l'IA.",
+        tech: ['GitHub Copilot', 'Agents IA', 'Skills', 'Prompts & instructions', 'Workflows agentiques'],
+      },
     ],
-    tech: ['Java 17', 'Spring', 'Hibernate', 'React 18', 'TypeScript', 'Material UI', 'MySQL', 'Elasticsearch', 'GitHub Copilot', 'Docker', 'Jenkins'],
   },
   {
     period: '2022 - 2024',

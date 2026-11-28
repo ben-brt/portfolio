@@ -62,23 +62,31 @@ export default function ExperienceList() {
               <Typography variant="body2" sx={{ mt: '8px' }}>
                 {exp.description}
               </Typography>
-              {exp.highlights && (
+              {exp.tracks?.map((track) => (
                 <Box
-                  component="ul"
-                  sx={{
-                    mt: '8px',
-                    mb: 0,
-                    pl: '18px',
-                    '& li': { fontSize: '14px', lineHeight: 1.5, mb: '4px' },
-                    '& li::marker': { color: colors.accent },
-                  }}
+                  key={track.label}
+                  sx={{ mt: '20px', pl: '16px', borderLeft: '2px solid rgba(94, 234, 212, 0.25)' }}
                 >
-                  {exp.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
+                  <Typography
+                    component="h4"
+                    sx={{
+                      fontSize: '12px',
+                      lineHeight: '16px',
+                      fontWeight: 700,
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
+                      color: colors.textBright,
+                    }}
+                  >
+                    {track.label}
+                  </Typography>
+                  <Typography variant="body2" sx={{ mt: '6px' }}>
+                    {track.description}
+                  </Typography>
+                  <Chips items={track.tech} label={`${track.label} : technologies`} />
                 </Box>
-              )}
-              <Chips items={exp.tech} label="Technologies utilisées" />
+              ))}
+              {exp.tech && <Chips items={exp.tech} label="Technologies utilisées" />}
             </Box>
           </Box>
         </Box>
