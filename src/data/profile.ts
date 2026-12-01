@@ -46,7 +46,7 @@ export const about: string[] = [
 export const experiences: Experience[] = [
   {
     period: '2024 - Aujourd’hui',
-    title: 'Ingénieur Java Full-Stack · Référent IA',
+    title: 'Ingénieur Java / React · Référent IA',
     company: 'Docaposte',
     description:
       "Développement d'une solution d'archivage électronique permettant la gestion sécurisée et la conservation de documents numériques.",
